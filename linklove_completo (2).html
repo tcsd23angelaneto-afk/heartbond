@@ -1,0 +1,1070 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#f43f5e;--rose2:#e82b7a;--rose-l:#fff1f2;--rose-m:#fda4af;
+  --plum:#7c3aed;--plum-l:#f5f3ff;
+  --amber:#f59e0b;--green:#10b981;
+  --text:#1c1917;--muted:#78716c;--hint:#a8a29e;
+  --bg:#111;--card:#fff;--border:rgba(0,0,0,0.08);
+}
+html,body{height:100%}
+body{background:#111;display:flex;justify-content:center;align-items:center;font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh}
+.phone{position:relative;width:360px;min-height:740px;background:#fff;border-radius:44px;overflow:hidden;border:0.5px solid var(--border);display:flex;flex-direction:column;box-shadow:0 32px 90px rgba(0,0,0,0.28)}
+.phone::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:140px;height:24px;border-radius:999px;background:rgba(0,0,0,0.08);z-index:5}
+.phone::after{content:'';position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:110px;height:6px;border-radius:999px;background:rgba(0,0,0,0.12);z-index:5}
+.screen{display:none;flex-direction:column;flex:1;overflow:hidden}
+.screen.active{display:flex}
+
+/* STATUS */
+.sbar{background:var(--rose);padding:12px 20px 8px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:11px;font-weight:500;flex-shrink:0}
+
+/* SCROLL AREAS */
+.scroll{overflow-y:auto;flex:1}
+.scroll::-webkit-scrollbar{width:3px}
+.scroll::-webkit-scrollbar-thumb{background:var(--rose-m);border-radius:4px}
+
+/* HEADERS */
+.hdr{padding:20px 20px 20px;color:#fff;flex-shrink:0}
+.hdr.rose{background:var(--rose)}
+.hdr.plum{background:var(--plum)}
+.hdr.pink{background:#db2777}
+.hdr.dark{background:#1c1917}
+.hdr.teal{background:#0f766e}
+.hdr.orange{background:#ea580c}
+.back{background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif}
+.hdr-title{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.2}
+.hdr-sub{font-size:12px;opacity:0.82;margin-top:3px}
+
+/* BOTTOM NAV */
+.bnav{border-top:0.5px solid var(--border);padding:10px 0 14px;display:flex;justify-content:space-around;background:#fff;flex-shrink:0}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 12px;font-family:'DM Sans',sans-serif}
+.nb i{font-size:22px;color:#d1d5db}
+.nb span{font-size:10px;color:#d1d5db}
+.nb.on i,.nb.on span{color:var(--rose)}
+.nb.on span{font-weight:500}
+
+/* ── LOGIN ── */
+.login-top{background:var(--rose);padding:48px 32px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.login-top::before{content:'';position:absolute;inset:0;background:url('cover.png') center/cover no-repeat;opacity:0.25;filter:brightness(0.85)}
+.login-top > *{position:relative;z-index:1}
+.login-logo{font-family:'DM Serif Display',serif;font-size:36px;margin-bottom:4px}
+.login-tag{font-size:13px;opacity:0.85}
+.login-form{padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.lbl{font-size:12px;color:var(--muted);margin-bottom:4px}
+.inp{width:100%;border:0.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;outline:none}
+.inp:focus{border-color:var(--rose)}
+.textarea{width:100%;min-height:80px;border:0.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;outline:none;resize:vertical;}
+.textarea:focus{border-color:var(--rose)}
+.btn-rose{width:100%;background:var(--rose);color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-outline{width:100%;background:#fff;color:var(--text);border:0.5px solid var(--border);border-radius:12px;padding:14px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--hint);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.link-txt{text-align:center;font-size:12px;color:var(--muted)}
+.link-txt a{color:var(--rose);text-decoration:none;font-weight:500}
+
+/* ── HOME ── */
+.home-top{background:var(--rose);padding:20px 20px 28px;color:#fff;text-align:center}
+.couple-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 6px}
+.av{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,0.55);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px;color:#fff;background:rgba(255,255,255,0.22)}
+.heart-pulse{font-size:22px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.since{font-size:11px;opacity:0.82}
+.stats3{display:flex;gap:8px;padding:14px 14px 0}
+.scard{flex:1;background:var(--rose-l);border-radius:14px;padding:10px;text-align:center;border:0.5px solid #fecdd3}
+.snum{font-family:'DM Serif Display',serif;font-size:20px;color:var(--rose)}
+.slbl{font-size:10px;color:var(--muted);margin-top:1px}
+.sect{font-size:11px;font-weight:500;color:var(--hint);padding:14px 14px 8px;text-transform:uppercase;letter-spacing:0.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.mcard{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:13px;cursor:pointer;position:relative;overflow:hidden;transition:transform 0.12s}
+.mcard:active{transform:scale(0.96)}
+.mic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px}
+.mname{font-size:12px;font-weight:500;color:var(--text);line-height:1.3}
+.badge{position:absolute;top:9px;right:9px;background:var(--rose);color:#fff;font-size:9px;padding:2px 6px;border-radius:20px;font-weight:500}
+.mood-row{margin:0 14px 14px;background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:10px}
+.mood-label{font-size:12px;color:var(--muted);flex:1}
+.mood-emojis{display:flex;gap:6px}
+.moji{font-size:16px;cursor:pointer;opacity:0.4;transition:opacity 0.1s,transform 0.1s}
+.moji.on,.moji:hover{opacity:1;transform:scale(1.2)}
+.pergunta-dia{margin:0 14px 4px;background:var(--rose-l);border:0.5px solid #fecdd3;border-radius:14px;padding:13px 14px}
+.pd-tag{font-size:10px;color:var(--rose);font-weight:500;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
+.pd-q{font-size:13px;color:var(--text);line-height:1.5}
+.pd-btn{margin-top:8px;background:var(--rose);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── CHAT ── */
+.chat-hdr{background:var(--rose);padding:18px 14px 14px;color:#fff;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cavs{display:flex}
+.cav{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;background:rgba(255,255,255,0.2);margin-left:-7px}
+.cav:first-child{margin-left:0}
+.cinfo{flex:1}
+.cname{font-weight:500;font-size:14px}
+.conline{font-size:10px;opacity:0.85}
+.cmsg-area{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fdf8f6}
+.cmsg-area::-webkit-scrollbar{width:3px}
+.msg{max-width:74%;padding:9px 13px;border-radius:18px;font-size:13px;line-height:1.5}
+.them{align-self:flex-start;background:#fff;border:0.5px solid var(--border);color:var(--text);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:var(--rose);color:#fff;border-bottom-right-radius:4px}
+.msg-t{font-size:10px;color:var(--hint);margin-top:2px}
+.msg-t.r{text-align:right}
+.msg-voice{display:flex;align-items:center;gap:8px}
+.waveform{display:flex;align-items:center;gap:2px;height:24px}
+.wb{width:3px;border-radius:2px;background:currentColor;opacity:0.6}
+.cinput-row{padding:10px 14px;border-top:0.5px solid var(--border);display:flex;align-items:center;gap:8px;background:#fff;flex-shrink:0}
+.cinput{flex:1;background:#f3f4f6;border:0.5px solid var(--border);border-radius:20px;padding:9px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;color:var(--text)}
+.cinput:focus{border-color:var(--rose)}
+.csend{width:34px;height:34px;background:var(--rose);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.csend i{color:#fff;font-size:15px}
+.caction{background:none;border:none;cursor:pointer;padding:4px}
+.caction i{font-size:20px;color:var(--muted)}
+.caction.recording{color:var(--rose)}
+.caction.recording i{color:var(--rose);animation:pulse 1s ease-in-out infinite}
+.secret-msg{background:#1c1917;color:#fff;border-radius:18px;padding:9px 13px;font-size:13px;align-self:flex-end;border-bottom-right-radius:4px;display:flex;align-items:center;gap:6px}
+.secret-msg i{font-size:14px;color:var(--rose-m)}
+.location-msg{background:var(--rose-l);border:0.5px solid #fecdd3;border-radius:14px;padding:9px 13px;font-size:12px;align-self:flex-end;border-bottom-right-radius:4px;display:flex;align-items:center;gap:6px}
+.location-msg i{font-size:14px;color:var(--rose)}
+
+/* ── GAMES ── */
+.glist{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.gcard{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:11px;transition:transform 0.12s}
+.gcard:active{transform:scale(0.97)}
+.gico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ginfo{flex:1}
+.gname{font-size:13px;font-weight:500;color:var(--text)}
+.gdesc{font-size:11px;color:var(--muted);margin-top:2px}
+.gstars{color:#fbbf24;font-size:11px;margin-top:3px}
+.garrow i{font-size:16px;color:#d1d5db}
+.gprem{background:#fef9c3;color:#854d0e;font-size:9px;padding:3px 8px;border-radius:20px;font-weight:500}
+
+/* ── QUIZ ── */
+.qhdr{padding:14px 16px 10px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qtitle{font-family:'DM Serif Display',serif;font-size:17px;color:var(--text);flex:1}
+.qscore-pill{background:var(--rose-l);color:var(--rose);font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;border:0.5px solid #fecdd3}
+.prog-wrap{background:#f3f4f6;border-radius:100px;height:4px;margin:0 16px;flex-shrink:0}
+.prog-fill{height:4px;border-radius:100px;background:var(--rose);transition:width 0.4s}
+.qarea{flex:1;overflow-y:auto;padding:20px 16px}
+.qnum{font-size:10px;color:var(--hint);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.qtext{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);line-height:1.4;margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{background:#fff;border:0.5px solid var(--border);border-radius:13px;padding:13px 15px;font-size:13px;cursor:pointer;text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.opt:hover{border-color:var(--rose);background:var(--rose-l)}
+.opt.ok{border-color:#10b981;background:#f0fdf4;color:#065f46}
+.opt.bad{border-color:#ef4444;background:#fef2f2;color:#7f1d1d}
+.result-box{text-align:center;padding:20px 16px}
+.result-emoji{font-size:48px;margin-bottom:12px}
+.result-title{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text);margin-bottom:6px}
+.result-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.result-score{font-family:'DM Serif Display',serif;font-size:40px;color:var(--rose);margin-bottom:4px}
+
+/* ── TRUTH/DARE ── */
+.td-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;gap:16px;overflow-y:auto}
+.td-card{background:#fff;border:0.5px solid var(--border);border-radius:20px;padding:28px 22px;text-align:center;width:100%}
+.td-type{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:500;color:var(--rose);margin-bottom:10px}
+.td-q{font-family:'DM Serif Display',serif;font-size:19px;color:var(--text);line-height:1.5}
+.td-btns{display:flex;gap:10px;width:100%}
+.tdb{flex:1;padding:13px;border-radius:13px;border:0.5px solid var(--border);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:transform 0.1s}
+.tdb:active{transform:scale(0.96)}
+.tdb-t{background:var(--plum-l);color:#4c1d95;border-color:#ddd6fe}
+.tdb-d{background:var(--rose-l);color:var(--rose);border-color:#fecdd3}
+.tdb-spin{padding:13px 24px;background:var(--rose);color:#fff;border:none;border-radius:13px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%}
+
+/* ── COMPAT ── */
+.compat-body{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:14px}
+.compat-circle{text-align:center;padding:16px 0}
+.cring{width:110px;height:110px;border-radius:50%;border:8px solid var(--rose-l);border-top-color:var(--rose);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.cpct{font-family:'DM Serif Display',serif;font-size:30px;color:var(--rose)}
+.clbl{font-size:12px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.bar-val{color:var(--rose);font-weight:500}
+.bar-bg{background:#f3f4f6;border-radius:100px;height:7px}
+.bar-fill{height:7px;border-radius:100px;background:var(--rose)}
+.compat-tip{background:#fdf2f8;border:0.5px solid #fbcfe8;border-radius:14px;padding:13px 14px}
+.ct-title{font-size:11px;font-weight:500;color:#9d174d;margin-bottom:3px}
+.ct-text{font-size:12px;color:var(--muted);line-height:1.5}
+.compat-q-area{display:flex;flex-direction:column;gap:10px}
+.cq-card{background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:14px}
+.cq-text{font-size:13px;color:var(--text);margin-bottom:10px;line-height:1.4}
+.cq-opts{display:flex;gap:6px;flex-wrap:wrap}
+.cq-opt{background:#f3f4f6;border:0.5px solid var(--border);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer;color:var(--text);font-family:'DM Sans',sans-serif;transition:all 0.1s}
+.cq-opt.sel{background:var(--rose-l);border-color:#fecdd3;color:var(--rose)}
+
+/* ── MOMENTS ── */
+.moments-body{flex:1;overflow-y:auto;padding:14px}
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mem-card{background:#fff;border:0.5px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer}
+.mem-emoji-box{height:80px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.mem-info{padding:10px 12px}
+.mem-title{font-size:12px;font-weight:500;color:var(--text)}
+.mem-date{font-size:10px;color:var(--hint);margin-top:2px}
+.add-mem-btn{width:100%;background:var(--rose-l);color:var(--rose);border:0.5px dashed #fecdd3;border-radius:14px;padding:14px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ── DIARIO ── */
+.diario-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.diario-entry{background:#fff;border:0.5px solid var(--border);border-radius:14px;padding:13px 14px}
+.de-date{font-size:10px;color:var(--hint);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.de-text{font-size:13px;color:var(--text);line-height:1.5}
+.de-mood{font-size:18px;margin-top:6px}
+.new-entry-area{border-top:0.5px solid var(--border);padding:12px 14px;flex-shrink:0;background:#fff}
+.diary-input{width:100%;border:0.5px solid var(--border);border-radius:12px;padding:10px 13px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);resize:none;outline:none;min-height:70px}
+.diary-input:focus{border-color:var(--rose)}
+.diary-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.diary-moods{display:flex;gap:6px;flex:1}
+.dm{font-size:18px;cursor:pointer;opacity:0.4;transition:opacity 0.1s}
+.dm.on{opacity:1}
+
+/* ── DESAFIOS ── */
+.desafio-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.desafio-card{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:14px 15px;display:flex;align-items:flex-start;gap:12px}
+.dc-ico{font-size:24px;flex-shrink:0}
+.dc-info{flex:1}
+.dc-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.dc-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.dc-done{background:none;border:0.5px solid var(--border);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;margin-top:8px;transition:all 0.15s}
+.dc-done.feito{background:#f0fdf4;border-color:#10b981;color:#065f46}
+.streak{background:var(--rose-l);border:0.5px solid #fecdd3;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.streak-num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--rose)}
+.streak-label{font-size:12px;font-weight:500;color:var(--rose)}
+.streak-sub{font-size:11px;color:var(--muted)}
+
+/* ── PERFIL ── */
+.perfil-top{background:var(--rose);padding:22px 18px 20px;color:#fff;text-align:center}
+.pav-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.pav{width:54px;height:54px;border-radius:50%;border:2.5px solid rgba(255,255,255,0.55);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;color:#fff;background:rgba(255,255,255,0.22)}
+.pname{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:3px}
+.psince{font-size:11px;opacity:0.82}
+.perfil-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.prow{background:#fff;border:0.5px solid var(--border);border-radius:14px;overflow:hidden}
+.pitem{padding:12px 14px;display:flex;align-items:center;gap:11px;border-bottom:0.5px solid var(--border)}
+.pitem:last-child{border-bottom:none}
+.pitem i.ico{font-size:17px;color:var(--rose);width:20px}
+.pitem i.arr{font-size:14px;color:#d1d5db}
+.pitem-t{flex:1}
+.pitem-lbl{font-size:11px;color:var(--muted)}
+.pitem-val{font-size:13px;color:var(--text);font-weight:500}
+.mem6{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:12px;overflow:hidden;border:0.5px solid var(--border)}
+.mc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px}
+.prox-ev{background:#fff;border:0.5px solid var(--border);border-radius:14px;overflow:hidden}
+.ev-item{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:0.5px solid var(--border)}
+.ev-item:last-child{border-bottom:none}
+.ev-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ev-info{flex:1}
+.ev-name{font-size:13px;font-weight:500;color:var(--text)}
+.ev-date{font-size:11px;color:var(--muted)}
+.ev-days{font-size:11px;color:var(--rose);font-weight:500}
+.psect{font-size:11px;font-weight:500;color:var(--hint);text-transform:uppercase;letter-spacing:0.5px}
+
+/* ── RODA ── */
+.roda-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 16px;gap:16px;overflow-y:auto}
+.wheel-wrap{position:relative;width:220px;height:220px}
+canvas#wheel{border-radius:50%}
+.wheel-ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:20px solid #1c1917;z-index:2}
+.roda-result{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:16px 18px;text-align:center;width:100%}
+.roda-result-title{font-family:'DM Serif Display',serif;font-size:17px;color:var(--text)}
+.btn-spin{background:var(--rose);color:#fff;border:none;border-radius:13px;padding:14px 32px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* ── OBJETIVOS ── */
+.obj-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.obj-card{background:#fff;border:0.5px solid var(--border);border-radius:16px;padding:14px}
+.obj-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.obj-ico{font-size:22px}
+.obj-title{font-size:13px;font-weight:500;color:var(--text)}
+.obj-prog-bg{background:#f3f4f6;border-radius:100px;height:8px;margin-bottom:6px}
+.obj-prog-fill{height:8px;border-radius:100px}
+.obj-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.add-obj{width:100%;background:var(--rose-l);color:var(--rose);border:0.5px dashed #fecdd3;border-radius:13px;padding:13px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fadeup{animation:fadeUp 0.25s ease}
+</style>
+
+<h2 class="sr-only">HeartBond — Dois corações, uma ligação</h2>
+
+<div class="phone">
+
+<!-- ════ LOGIN ════ -->
+<div class="screen active" id="s-login">
+  <div class="login-top">
+    <div class="login-logo">HeartBond</div>
+    <div class="login-tag">Dois corações, uma ligação</div>
+  </div>
+  <div class="login-form scroll">
+    <div><div class="lbl">Email</div><input class="inp" type="email" placeholder="o teu email" id="li-email"/></div>
+    <div><div class="lbl">Password</div><input class="inp" type="password" placeholder="••••••••" id="li-pw"/></div>
+    <button class="btn-rose" onclick="loginUser()">Entrar</button>
+    <div class="divider">ou</div>
+    <button class="btn-outline" onclick="loginUser()"><i class="ti ti-brand-google" style="font-size:16px;color:#ea4335" aria-hidden="true"></i> continuar com Google</button>
+    <div class="link-txt">Não tens conta? <a href="#" onclick="go('s-registo');return false">registar</a></div>
+    <div class="link-txt"><a href="#" style="color:var(--muted)">Esqueci a password</a></div>
+  </div>
+</div>
+
+<!-- ════ REGISTO ════ -->
+<div class="screen" id="s-registo">
+  <div class="login-top">
+    <div class="login-logo">HeartBond</div>
+    <div class="login-tag">cria a tua conta</div>
+  </div>
+  <div class="login-form scroll">
+    <div><div class="lbl">O teu nome</div><input class="inp" type="text" placeholder="Ana"/></div>
+    <div><div class="lbl">Email</div><input class="inp" type="email" placeholder="ana@email.com"/></div>
+    <div><div class="lbl">Password</div><input class="inp" type="password" placeholder="mínimo 8 caracteres"/></div>
+    <button class="btn-rose" onclick="registerUser()">Criar conta</button>
+    <div class="divider">ou</div>
+    <button class="btn-outline" onclick="registerUser()"><i class="ti ti-brand-google" style="font-size:16px;color:#ea4335" aria-hidden="true"></i> continuar com Google</button>
+    <div class="link-txt">Já tens conta? <a href="#" onclick="go('s-login');return false">Entrar</a></div>
+  </div>
+</div>
+
+<!-- ════ CONVITE ════ -->
+<div class="screen" id="s-convite">
+  <div class="sbar"><span>9:41</span><div style="display:flex;gap:4px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-2" style="font-size:13px" aria-hidden="true"></i></div></div>
+  <div class="scroll" style="padding:24px 20px;display:flex;flex-direction:column;gap:20px">
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:48px;margin-bottom:12px"></div>
+      <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin-bottom:6px">liga-te ao teu parceiro</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.5">partilha o teu código ou introduz o do teu parceiro para criar o vosso espaço privado</div>
+    </div>
+    <div style="background:var(--rose-l);border:0.5px solid #fecdd3;border-radius:16px;padding:18px;text-align:center">
+      <div style="font-size:11px;color:var(--rose);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">o teu código</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:32px;color:var(--rose);letter-spacing:6px">ANA•72</div>
+      <button style="margin-top:10px;background:var(--rose);color:#fff;border:none;border-radius:8px;padding:7px 18px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif">copiar código</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;color:var(--hint);font-size:12px">
+      <div style="flex:1;height:0.5px;background:var(--border)"></div>ou introduz o código do parceiro<div style="flex:1;height:0.5px;background:var(--border)"></div>
+    </div>
+    <div><div class="lbl">código do parceiro</div><input class="inp" type="text" placeholder="ex: BRU•49" style="letter-spacing:3px;font-size:16px"/></div>
+    <button class="btn-rose" onclick="go('s-criar-perfil')">ligar agora</button>
+  </div>
+</div>
+
+<!-- ════ CRIAR PERFIL ════ -->
+<div class="screen" id="s-criar-perfil">
+  <div class="hdr rose">
+    <button class="back" onclick="go('s-convite')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Criar perfil do casal</div>
+    <div class="hdr-sub">cada parceiro personaliza as suas perguntas</div>
+  </div>
+  <div class="scroll" style="padding:20px;display:flex;flex-direction:column;gap:16px">
+    <div><div class="lbl">Nome do parceiro 1</div><input class="inp" type="text" id="cp-name-a" placeholder="Ana"/></div>
+    <div><div class="lbl">Nome do parceiro 2</div><input class="inp" type="text" id="cp-name-b" placeholder="Bruno"/></div>
+    <div><div class="lbl">Data de início</div><input class="inp" type="text" id="cp-start" placeholder="25 de agosto de 2024"/></div>
+    <div><div class="lbl">Onde se conheceram</div><input class="inp" type="text" id="cp-meet" placeholder="Café Central, Lisboa"/></div>
+    <div><div class="lbl">Música do casal</div><input class="inp" type="text" id="cp-music" placeholder="Perfect – Ed Sheeran"/></div>
+    <div><div class="lbl">Perguntas do parceiro 1</div><textarea class="textarea" id="cp-question-a1" placeholder="Escreve a tua pergunta..."></textarea></div>
+    <div><textarea class="textarea" id="cp-question-a2" placeholder="Escreve outra pergunta..."></textarea></div>
+    <div><div class="lbl">Perguntas do parceiro 2</div><textarea class="textarea" id="cp-question-b1" placeholder="Escreve a tua pergunta..."></textarea></div>
+    <div><textarea class="textarea" id="cp-question-b2" placeholder="Escreve outra pergunta..."></textarea></div>
+    <button class="btn-rose" onclick="createProfile()">criar perfil</button>
+  </div>
+</div>
+
+<!-- ════ HOME ════ -->
+<div class="screen" id="s-home">
+  <div class="sbar"><span>9:41</span><div style="display:flex;gap:4px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-2" style="font-size:13px" aria-hidden="true"></i></div></div>
+  <div class="home-top">
+    <div style="font-family:'DM Serif Display',serif;font-size:24px">HeartBond</div>
+    <div id="home-user-label" style="font-size:12px;opacity:0.8;margin-top:6px">Conta: visitante</div>
+    <div class="couple-row"><div class="av" id="av-a">A</div><div class="heart-pulse"></div><div class="av" id="av-b">B</div></div>
+    <div class="since" id="home-couple-text">Ana & Bruno · juntos há 287 dias</div>
+  </div>
+  <div class="scroll">
+    <div class="stats3">
+      <div class="scard"><div class="snum">12</div><div class="slbl">Jogos</div></div>
+      <div class="scard"><div class="snum">94%</div><div class="slbl">Compat.</div></div>
+      <div class="scard"><div class="snum">7</div><div class="slbl">Streak</div></div>
+    </div>
+    <div class="sect">Hoje</div>
+    <div class="pergunta-dia">
+      <div class="pd-tag">Pergunta do dia</div>
+      <div class="pd-q" id="home-q-text">O que mais gostas em mim que nunca me disseste?</div>
+      <button class="pd-btn" onclick="go('s-chat')">Responder no chat</button>
+    </div>
+    <div style="height:10px"></div>
+    <div class="mood-row">
+      <div class="mood-label">Como te sentes hoje?</div>
+      <div class="mood-emojis">
+        <span class="moji" onclick="selMood(this)">Feliz</span>
+        <span class="moji" onclick="selMood(this)">Amor</span>
+        <span class="moji" onclick="selMood(this)">Triste</span>
+        <span class="moji" onclick="selMood(this)">Cansado</span>
+        <span class="moji" onclick="selMood(this)">Animado</span>
+      </div>
+    </div>
+    <div class="sect">Explorar</div>
+    <div class="grid2">
+      <div class="mcard" onclick="go('s-Chat')"><div class="mic" style="background:#fce7f3"><i class="ti ti-message-heart" style="font-size:18px;color:#db2777" aria-hidden="true"></i></div><div class="mname">Chat Privado</div><div class="badge">3</div></div>
+      <div class="mcard" onclick="go('s-Games')"><div class="mic" style="background:#ede9fe"><i class="ti ti-device-gamepad-2" style="font-size:18px;color:#7c3aed" aria-hidden="true"></i></div><div class="mname">Jogos</div></div>
+      <div class="mcard" onclick="go('s-Moments')"><div class="mic" style="background:#ecfdf5"><i class="ti ti-photo-heart" style="font-size:18px;color:#059669" aria-hidden="true"></i></div><div class="mname">Momentos</div><div class="badge">novo</div></div>
+      <div class="mcard" onclick="go('s-Diario')"><div class="mic" style="background:#fef3c7"><i class="ti ti-notebook" style="font-size:18px;color:#d97706" aria-hidden="true"></i></div><div class="mname">Diário</div></div>
+      <div class="mcard" onclick="go('s-Desafios')"><div class="mic" style="background:#fce7f3"><i class="ti ti-trophy" style="font-size:18px;color:#db2777" aria-hidden="true"></i></div><div class="mname">Desafios</div></div>
+      <div class="mcard" onclick="go('s-Objetivos')"><div class="mic" style="background:#eff6ff"><i class="ti ti-target" style="font-size:18px;color:#2563eb" aria-hidden="true"></i></div><div class="mname">Objetivos</div></div>
+    </div>
+    <div style="height:14px"></div>
+  </div>
+  <div class="bnav">
+    <button class="nb on"><i class="ti ti-home" aria-hidden="true"></i><span>início</span></button>
+    <button class="nb" onclick="go('s-Chat')"><i class="ti ti-message" aria-hidden="true"></i><span>Chat</span></button>
+    <button class="nb" onclick="go('s-Games')"><i class="ti ti-heart" aria-hidden="true"></i><span>Jogos</span></button>
+    <button class="nb" onclick="go('s-Perfil')"><i class="ti ti-user" aria-hidden="true"></i><span>perfil</span></button>
+  </div>
+</div>
+
+<!-- ════ CHAT ════ -->
+<div class="screen" id="s-chat">
+  <div class="chat-hdr">
+    <button class="caction" onclick="go('s-home')" aria-label="voltar"><i class="ti ti-arrow-left" style="color:#fff" aria-hidden="true"></i></button>
+    <div class="cavs"><div class="cav">A</div><div class="cav">B</div></div>
+    <div class="cinfo"><div class="cname">o nosso espaço</div><div class="conline">Bruno online agora</div></div>
+    <button class="caction"><i class="ti ti-dots-vertical" style="color:#fff" aria-hidden="true"></i></button>
+  </div>
+  <div class="cmsg-area" id="chat-msgs">
+    <div class="msg them">bom dia amor</div><div class="msg-t">09:12</div>
+    <div class="msg me">bom dia! hoje fazes a pergunta do dia?</div><div class="msg-t r">09:14</div>
+    <div class="msg them">sim! já escolhi uma pergunta gira</div><div class="msg-t">09:15</div>
+    <div class="secret-msg"><i class="ti ti-lock" aria-hidden="true"></i>mensagem secreta · abre amanhã</div><div class="msg-t r">09:16</div>
+    <div class="msg them">
+      <div class="msg-voice">
+        <i class="ti ti-player-play" style="font-size:14px;color:var(--rose)" aria-hidden="true"></i>
+        <div class="waveform" style="color:#d1d5db">
+          <div class="wb" style="height:8px"></div><div class="wb" style="height:14px"></div><div class="wb" style="height:20px"></div><div class="wb" style="height:10px"></div><div class="wb" style="height:18px"></div><div class="wb" style="height:12px"></div><div class="wb" style="height:20px"></div><div class="wb" style="height:8px"></div><div class="wb" style="height:16px"></div>
+        </div>
+        <span style="font-size:11px;color:var(--muted)">0:08</span>
+      </div>
+    </div><div class="msg-t">09:17</div>
+    <div class="msg me">adoro-te</div><div class="msg-t r">09:18</div>
+  </div>
+  <div class="cinput-row">
+    <label class="caction" for="chat-photo" aria-label="foto"><i class="ti ti-camera" aria-hidden="true"></i></label>
+    <input id="chat-photo" class="file-input-hidden" type="file" accept="image/*" />
+    <button class="caction" aria-label="emoji"><i class="ti ti-mood-smile" aria-hidden="true"></i></button>
+    <button class="caction" id="voice-btn" onclick="toggleVoiceRecord()" aria-label="gravar voz"><i class="ti ti-microphone" aria-hidden="true"></i></button>
+    <button class="caction" id="location-btn" onclick="shareLocation()" aria-label="enviar localização"><i class="ti ti-map-pin" aria-hidden="true"></i></button>
+    <button class="caction" onclick="chooseArticle()" aria-label="escolher artigo"><i class="ti ti-article" aria-hidden="true"></i></button>
+    <input class="cinput" id="chat-in" type="text" placeholder="escreve algo..."/>
+    <button class="csend" onclick="sendMsg()" aria-label="enviar"><i class="ti ti-send" aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<!-- ════ GAMES ════ -->
+<div class="screen" id="s-games">
+  <div class="hdr plum">
+    <button class="back" onclick="go('s-home')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Jogos ✨</div>
+    <div class="hdr-sub">escolhe e joga com o teu parceiro</div>
+  </div>
+  <div class="glist scroll">
+    <div class="gcard" onclick="go('s-Quiz')"><div class="gico" style="background:#fce7f3"></div><div class="ginfo"><div class="gname">Quanto me conheces?</div><div class="gdesc">testa o quanto sabes do outro</div><div class="gstars">★★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard" onclick="go('s-Td')"><div class="gico" style="background:#ede9fe"></div><div class="ginfo"><div class="gname">Verdade ou Desafio</div><div class="gdesc">momentos divertidos e íntimos</div><div class="gstars">★★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard" onclick="go('s-Compat')"><div class="gico" style="background:#fdf4ff"></div><div class="ginfo"><div class="gname">Compatibilidade</div><div class="gdesc">vê o vosso nível de conexão</div><div class="gstars">★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard" onclick="go('s-Roda')"><div class="gico" style="background:#fce7f3"></div><div class="ginfo"><div class="gname">Roda do Amor</div><div class="gdesc">roleta de desafios surpresa</div><div class="gstars">★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard"><div class="gico" style="background:#fff7ed"></div><div class="ginfo"><div class="gname">Escolhe ou Passa</div><div class="gdesc">descobre as tuas preferências</div><div class="gstars">★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard"><div class="gico" style="background:#eff6ff"></div><div class="ginfo"><div class="gname">Desafio de Fotos</div><div class="gdesc">cria memórias reais juntos</div><div class="gstars">★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard"><div class="gico" style="background:#ecfdf5"></div><div class="ginfo"><div class="gname">História em Conjunto</div><div class="gdesc">criam uma história frase a frase</div><div class="gstars">★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard"><div class="gico" style="background:#fce7f3"></div><div class="ginfo"><div class="gname">Teste de Personalidade</div><div class="gdesc">descobre o teu tipo romântico</div><div class="gstars">★★★★</div></div><div class="garrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></div></div>
+    <div class="gcard"><div class="gico" style="background:#fef3c7"></div><div class="ginfo"><div class="gname">Mensagem Secreta</div><div class="gdesc">surpresa a revelar no futuro</div><div class="gstars">★★★★★</div></div><span class="gprem">Premium</span></div>
+    <div class="gcard"><div class="gico" style="background:#ede9fe"></div><div class="ginfo"><div class="gname">Cronómetro do Amor</div><div class="gdesc">desafios rápidos contrarrelógio</div><div class="gstars">★★★★</div></div><span class="gprem">Premium</span></div>
+  </div>
+</div>
+
+<!-- ════ QUIZ ════ -->
+<div class="screen" id="s-quiz">
+  <div class="qhdr">
+    <button style="background:none;border:none;cursor:pointer;padding:4px" onclick="go('s-games')" aria-label="fechar"><i class="ti ti-x" style="font-size:18px;color:var(--muted)" aria-hidden="true"></i></button>
+    <div class="qtitle">Quanto me conheces?</div>
+    <div class="qscore-pill" id="q-score">0 pts</div>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="q-prog" style="width:20%"></div></div>
+  <div class="qarea scroll" id="q-area">
+    <div class="qnum" id="q-num">pergunta 1 de 5</div>
+    <div class="qtext" id="q-text">Qual é a minha comida favorita?</div>
+    <div class="opts" id="q-opts"></div>
+  </div>
+</div>
+
+<!-- ════ TRUTH/DARE ════ -->
+<div class="screen" id="s-td">
+  <div class="hdr pink">
+    <button class="back" onclick="go('s-games')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Verdade ou Desafio</div>
+    <div class="hdr-sub">momentos divertidos e íntimos</div>
+  </div>
+  <div class="td-body scroll">
+    <div class="td-card fadeup">
+      <div class="td-type" id="td-type">verdade</div>
+      <div class="td-q" id="td-q">Qual foi a tua primeira impressão de mim?</div>
+    </div>
+    <div class="td-btns">
+      <button class="tdb tdb-t" onclick="pickTD('truth')">Verdade</button>
+      <button class="tdb tdb-d" onclick="pickTD('dare')">Desafio</button>
+    </div>
+    <button class="tdb-spin" onclick="spinTD()">nova carta</button>
+  </div>
+</div>
+
+<!-- ════ COMPAT ════ -->
+<div class="screen" id="s-compat">
+  <div class="hdr" style="background:#ec4899">
+    <button class="back" onclick="go('s-games')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Compatibilidade</div>
+  </div>
+  <div class="compat-body">
+    <div id="c-quiz" style="display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:13px;color:var(--muted);text-align:center">respondam às perguntas e descubram a vossa compatibilidade</div>
+      <div class="cq-card">
+        <div class="cq-text">Como preferes passar o fim-de-semana ideal?</div>
+        <div class="cq-opts">
+          <button class="cq-opt" onclick="selCQ(this)">em casa</button>
+          <button class="cq-opt" onclick="selCQ(this)">a viajar</button>
+          <button class="cq-opt" onclick="selCQ(this)">na natureza</button>
+          <button class="cq-opt" onclick="selCQ(this)">com amigos</button>
+        </div>
+      </div>
+      <div class="cq-card">
+        <div class="cq-text">Qual é o teu estilo de comunicação?</div>
+        <div class="cq-opts">
+          <button class="cq-opt" onclick="selCQ(this)">direto</button>
+          <button class="cq-opt" onclick="selCQ(this)">suave</button>
+          <button class="cq-opt" onclick="selCQ(this)">humorístico</button>
+          <button class="cq-opt" onclick="selCQ(this)">emocional</button>
+        </div>
+      </div>
+      <div class="cq-card">
+        <div class="cq-text">O que valorizas mais numa relação?</div>
+        <div class="cq-opts">
+          <button class="cq-opt" onclick="selCQ(this)">confiança</button>
+          <button class="cq-opt" onclick="selCQ(this)">aventura</button>
+          <button class="cq-opt" onclick="selCQ(this)">carinho</button>
+          <button class="cq-opt" onclick="selCQ(this)">liberdade</button>
+        </div>
+      </div>
+      <button class="btn-rose" onclick="showCompat()">ver resultado</button>
+    </div>
+    <div id="c-result" style="display:none;flex-direction:column;gap:14px">
+      <div class="compat-circle">
+        <div class="cring"><div class="cpct">94%</div></div>
+        <div class="clbl">muito compatíveis</div>
+      </div>
+      <div class="bars">
+        <div class="bar-item"><div class="bar-row"><span>comunicação</span><span class="bar-val">88%</span></div><div class="bar-bg"><div class="bar-fill" style="width:88%;background:var(--rose)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span>interesses</span><span class="bar-val">95%</span></div><div class="bar-bg"><div class="bar-fill" style="width:95%;background:var(--rose)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span>valores</span><span class="bar-val">92%</span></div><div class="bar-bg"><div class="bar-fill" style="width:92%;background:var(--rose)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span>aventura</span><span class="bar-val">79%</span></div><div class="bar-bg"><div class="bar-fill" style="width:79%;background:var(--rose)"></div></div></div>
+      </div>
+      <div class="compat-tip"><div class="ct-title">💡 dica da semana</div><div class="ct-text">A vossa comunicação é excelente! Tentem planear uma aventura juntos para equilibrar a pontuação de aventura.</div></div>
+      <button class="btn-rose" onclick="document.getElementById('c-result').style.display='none';document.getElementById('c-quiz').style.display='flex'">fazer de novo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ RODA ════ -->
+<div class="screen" id="s-roda">
+  <div class="hdr orange">
+    <button class="back" onclick="go('s-games')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Roda do Amor</div>
+    <div class="hdr-sub">gira e vê o teu desafio</div>
+  </div>
+  <div class="roda-body">
+    <div class="wheel-wrap">
+      <div class="wheel-ptr"></div>
+      <canvas id="wheel" width="220" height="220"></canvas>
+    </div>
+    <div class="roda-result">
+      <div style="font-size:11px;color:var(--hint);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px">resultado</div>
+      <div class="roda-result-title" id="roda-res">gira a roda para ver!</div>
+    </div>
+    <button class="btn-spin" onclick="spinWheel()">girar</button>
+  </div>
+</div>
+
+<!-- ════ MOMENTS ════ -->
+<div class="screen" id="s-moments">
+  <div class="hdr teal">
+    <button class="back" onclick="go('s-home')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Momentos</div>
+    <div class="hdr-sub">as vossas memórias guardadas</div>
+  </div>
+  <div class="moments-body">
+    <div class="mem-grid">
+      <div class="mem-card"><div class="mem-emoji-box" style="background:#fce7f3"></div><div class="mem-info"><div class="mem-title">pôr do sol na praia</div><div class="mem-date">12 jan 2025</div></div></div>
+      <div class="mem-card"><div class="mem-emoji-box" style="background:#ede9fe"></div><div class="mem-info"><div class="mem-title">aniversário</div><div class="mem-date">3 fev 2025</div></div></div>
+      <div class="mem-card"><div class="mem-emoji-box" style="background:#fef3c7"></div><div class="mem-info"><div class="mem-title">viagem a Madrid</div><div class="mem-date">18 mar 2025</div></div></div>
+      <div class="mem-card"><div class="mem-emoji-box" style="background:#ecfdf5"></div><div class="mem-info"><div class="mem-title">praia das maçãs</div><div class="mem-date">2 abr 2025</div></div></div>
+      <div class="mem-card"><div class="mem-emoji-box" style="background:#eff6ff"></div><div class="mem-info"><div class="mem-title">teatro nacional</div><div class="mem-date">20 abr 2025</div></div></div>
+      <div class="mem-card"><div class="mem-emoji-box" style="background:#fff7ed"></div><div class="mem-info"><div class="mem-title">jantar especial</div><div class="mem-date">1 mai 2025</div></div></div>
+    </div>
+    <button class="add-mem-btn"><i class="ti ti-plus" style="font-size:16px" aria-hidden="true"></i> adicionar momento</button>
+  </div>
+</div>
+
+<!-- ════ DIÁRIO ════ -->
+<div class="screen" id="s-diario">
+  <div class="hdr" style="background:#d97706">
+    <button class="back" onclick="go('s-home')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Diário do Casal</div>
+    <div class="hdr-sub">os vossos pensamentos guardados</div>
+  </div>
+  <div class="diario-body scroll" id="diario-entries">
+    <div class="diario-entry"><div class="de-date"><i class="ti ti-calendar" style="font-size:12px" aria-hidden="true"></i>hoje, 9:30</div><div class="de-text">Hoje acordei a pensar em nós e no quanto me sinto feliz. Cada dia contigo é especial.</div><div class="de-mood">Sorridente</div></div>
+    <div class="diario-entry"><div class="de-date"><i class="ti ti-calendar" style="font-size:12px" aria-hidden="true"></i>ontem, 21:15</div><div class="de-text">Aquele passeio no parque foi incrível. Obrigado por me ouvires sempre.</div><div class="de-mood">Feliz</div></div>
+    <div class="diario-entry"><div class="de-date"><i class="ti ti-calendar" style="font-size:12px" aria-hidden="true"></i>3 mai, 18:00</div><div class="de-text">Fizemos o jantar juntos e foi caótico mas adoramos cada momento!</div><div class="de-mood">Risonho</div></div>
+  </div>
+  <div class="new-entry-area">
+    <textarea class="diary-input" id="diary-in" placeholder="escreve aqui o teu pensamento..."></textarea>
+    <div class="diary-row">
+      <div class="diary-moods">
+        <span class="dm" onclick="selDM(this)">Feliz</span>
+        <span class="dm" onclick="selDM(this)">Amor</span>
+        <span class="dm" onclick="selDM(this)">Risonho</span>
+        <span class="dm" onclick="selDM(this)">Triste</span>
+        <span class="dm" onclick="selDM(this)">Animado</span>
+      </div>
+      <button class="btn-rose" style="padding:8px 18px;font-size:12px;width:auto" onclick="addDiaryEntry()">guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DESAFIOS ════ -->
+<div class="screen" id="s-desafios">
+  <div class="hdr pink">
+    <button class="back" onclick="go('s-home')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Sonnet 4.6</div>
+    <div class="hdr-sub">completem juntos e ganhem pontos</div>
+  </div>
+  <div class="desafio-body">
+    <div class="streak"><div class="streak-num">7</div><div class="streak-info"><div class="streak-label">dias consecutivos</div><div class="streak-sub">continuem assim!</div></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Uma noite inteira só com a boca e língua — mãos proibidas.</div><div class="dc-desc"> · +25 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Vendado/a, alternam gelo e cera quente pelo corpo. Nunca sabe o que vem a seguir.</div><div class="dc-desc"> · +20 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Levam o parceiro ao limite várias vezes sem deixar terminar — só na última permitem.</div><div class="dc-desc"> · +30 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">30 minutos com um amarrado e o outro com controlo total do prazer.</div><div class="dc-desc"> · +25 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Tudo em frente ao espelho — proibido fechar os olhos.</div><div class="dc-desc"> · +20 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Cobrem zonas erógenas com mel ou chantilly e "comem" o parceiro.</div><div class="dc-desc"> · +15 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Lap dance completo — o outro não pode tocar, só olhar.</div><div class="dc-desc"> · +20 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Começar a despertar o parceiro adormecido com toques suaves que vão escalando.</div><div class="dc-desc"> · +25 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">6 posições que nunca tentaram, numa única noite, sem repetir.</div><div class="dc-desc"> · +30 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Um dia inteiro de mensagens explícitas e detalhadas sem agir — só para criar tensão máxima.</div><div class="dc-desc"> · +15 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">Filmam ou fotografam uma cena erótica só para os dois verem juntos a seguir.</div><div class="dc-desc"> · +25 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+    <div class="desafio-card"><div class="dc-ico"></div><div class="dc-info"><div class="dc-title">O parceiro escolhe uma fantasia escrita em papel dobrado — o outro tem de a realizar sem negociar.</div><div class="dc-desc"> · +20 pontos</div><button class="dc-done" onclick="toggleDone(this)">marcar como feito</button></div></div>
+  </div>
+</div>
+
+<!-- ════ OBJETIVOS ════ -->
+<div class="screen" id="s-objetivos">
+  <div class="hdr" style="background:#2563eb">
+    <button class="back" onclick="go('s-home')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i>voltar</button>
+    <div class="hdr-title">Objetivos do Casal</div>
+    <div class="hdr-sub">metas que querem alcançar juntos</div>
+  </div>
+  <div class="obj-body">
+    <div class="obj-card">
+      <div class="obj-header"><div class="obj-ico"></div><div class="obj-title">viagem a Itália</div></div>
+      <div class="obj-prog-bg"><div class="obj-prog-fill" style="width:60%;background:#2563eb"></div></div>
+      <div class="obj-meta"><span>poupanças: 1200€</span><span>meta: 2000€</span></div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-header"><div class="obj-ico"></div><div class="obj-title">apartamento juntos</div></div>
+      <div class="obj-prog-bg"><div class="obj-prog-fill" style="width:25%;background:#7c3aed"></div></div>
+      <div class="obj-meta"><span>em progresso</span><span>25%</span></div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-header"><div class="obj-ico"></div><div class="obj-title">adotar um cão</div></div>
+      <div class="obj-prog-bg"><div class="obj-prog-fill" style="width:80%;background:#10b981"></div></div>
+      <div class="obj-meta"><span>pesquisa em curso</span><span>80%</span></div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-header"><div class="obj-ico"></div><div class="obj-title">aprender uma língua</div></div>
+      <div class="obj-prog-bg"><div class="obj-prog-fill" style="width:40%;background:#f59e0b"></div></div>
+      <div class="obj-meta"><span>italiano · lição 12/30</span><span>40%</span></div>
+    </div>
+    <button class="add-obj"><i class="ti ti-plus" style="font-size:16px" aria-hidden="true"></i>novo objetivo</button>
+  </div>
+</div>
+
+<!-- ════ PERFIL ════ -->
+<div class="screen" id="s-perfil">
+  <div class="sbar"><span>9:41</span><div style="display:flex;gap:4px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-2" style="font-size:13px" aria-hidden="true"></i></div></div>
+  <div class="perfil-top">
+    <div class="pav-row"><div class="pav">A</div><div style="font-size:24px"></div><div class="pav">B</div></div>
+    <div class="pname" id="profile-names">Ana & Bruno</div>
+    <div class="psince" id="profile-since">juntos desde 25 ago 2024 · 287 dias</div>
+    <label class="photo-btn" for="profile-photo">carregar foto do casal</label>
+    <input id="profile-photo" class="file-input-hidden" type="file" accept="image/*" />
+    <img id="profile-photo-preview" class="photo-preview" src="" alt="pré-visualização de foto" style="display:none" />
+  </div>
+  <div class="perfil-body">
+    <div class="psect">informações do casal</div>
+    <div class="prow">
+      <div class="pitem"><i class="ico ti ti-calendar-heart" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">data de início</div><div class="pitem-val" id="profile-start">25 de agosto de 2024</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+      <div class="pitem"><i class="ico ti ti-map-pin" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">onde se conheceram</div><div class="pitem-val" id="profile-meet">Café Central, Lisboa</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+      <div class="pitem"><i class="ico ti ti-photo" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">foto do local</div><div class="pitem-val"><label class="photo-btn-small" for="location-photo">carregar foto</label></div></div><input id="location-photo" class="file-input-hidden" type="file" accept="image/*" /></div>
+      <div class="pitem"><i class="ico ti ti-music" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">música do casal</div><div class="pitem-val" id="profile-music">Perfect – Ed Sheeran</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+      <div class="pitem"><i class="ico ti ti-heart" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">como se conheceram</div><div class="pitem-val" id="profile-intro">numa noite com amigos</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+    </div>
+    <div class="psect">Memórias</div>
+    <div class="mem6"><div class="mc" style="background:#fce7f3"></div><div class="mc" style="background:#ede9fe"></div><div class="mc" style="background:#fef3c7"></div><div class="mc" style="background:#ecfdf5"></div><div class="mc" style="background:#eff6ff"></div><div class="mc" style="background:#fff7ed"></div></div>
+    <div class="psect">Perguntas personalizadas</div>
+    <div id="custom-questions"></div>
+    <div class="psect">Próximos eventos</div>
+    <div class="prox-ev">
+      <div class="ev-item"><div class="ev-dot" style="background:#f43f5e"></div><div class="ev-info"><div class="ev-name">aniversário do casal</div><div class="ev-date">25 de agosto de 2025</div></div><div class="ev-days">110 dias</div></div>
+      <div class="ev-item"><div class="ev-dot" style="background:#7c3aed"></div><div class="ev-info"><div class="ev-name">aniversário da Ana</div><div class="ev-date">14 de junho de 2025</div></div><div class="ev-days">38 dias</div></div>
+      <div class="ev-item"><div class="ev-dot" style="background:#f59e0b"></div><div class="ev-info"><div class="ev-name">viagem a Madrid</div><div class="ev-date">20 de julho de 2025</div></div><div class="ev-days">74 dias</div></div>
+    </div>
+    <div class="psect">Definições</div>
+    <div class="prow">
+      <div class="pitem"><i class="ico ti ti-bell" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">notificações</div><div class="pitem-val">ativadas</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+      <div class="pitem"><i class="ico ti ti-lock" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">privacidade</div><div class="pitem-val">só nós os dois</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+      <div class="pitem"><i class="ico ti ti-star" aria-hidden="true"></i><div class="pitem-t"><div class="pitem-lbl">plano</div><div class="pitem-val">Premium</div></div><i class="arr ti ti-chevron-right" aria-hidden="true"></i></div>
+    </div>
+    <button style="width:100%;background:none;border:0.5px solid #fecdd3;border-radius:12px;padding:12px;color:var(--rose);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="go('s-login')">terminar sessão</button>
+    <div style="height:8px"></div>
+  </div>
+  <div class="bnav">
+    <button class="nb" onclick="go('s-home')"><i class="ti ti-home" aria-hidden="true"></i><span>início</span></button>
+    <button class="nb" onclick="go('s-chat')"><i class="ti ti-message" aria-hidden="true"></i><span>chat</span></button>
+    <button class="nb" onclick="go('s-games')"><i class="ti ti-heart" aria-hidden="true"></i><span>jogos</span></button>
+    <button class="nb on"><i class="ti ti-user" aria-hidden="true"></i><span>perfil</span></button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY_USERS = 'heartbond-users';
+const STORAGE_KEY_ACTIVE = 'heartbond-active-user';
+let currentUser = null;
+
+function getStoredUsers(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS))||[];}catch(e){return[];}
+}
+function saveStoredUsers(users){
+  localStorage.setItem(STORAGE_KEY_USERS,JSON.stringify(users));
+}
+function getActiveAccount(){
+  return localStorage.getItem(STORAGE_KEY_ACTIVE);
+}
+function setActiveAccount(email){
+  localStorage.setItem(STORAGE_KEY_ACTIVE,email);
+}
+function saveActiveUser(){
+  if(!currentUser) return;
+  const users=getStoredUsers();
+  const idx=users.findIndex(u=>u.email===currentUser.email);
+  if(idx>=0){users[idx]=currentUser;} else {users.push(currentUser);}
+  saveStoredUsers(users);
+}
+function loadActiveAccount(){
+  const email=getActiveAccount();
+  if(!email) return null;
+  const users=getStoredUsers();
+  return users.find(u=>u.email===email)||null;
+}
+function getDefaultProfile(email,name){
+  const displayName = name ? name.trim() : (email.split('@')[0] || 'Ana');
+  const partnerName = 'Parceiro';
+  return {
+    nameA: displayName.charAt(0).toUpperCase()+displayName.slice(1),
+    nameB: partnerName,
+    startDate:'25 de agosto de 2024',
+    meetPlace:'Café Central, Lisboa',
+    music:'Perfect – Ed Sheeran',
+    intro:'numa noite com amigos',
+    daysTogether:'287 dias',
+    customQuestionsA:['O que mais te inspira em mim?','Qual é o nosso lugar favorito?'],
+    customQuestionsB:['O que queres fazer no próximo fim-de-semana?','Qual a tua lembrança preferida?']
+  };
+}
+function setActiveUserLabel(){
+  const label=document.getElementById('home-user-label');
+  label.textContent = currentUser ? 'Conta: '+currentUser.email : 'Conta: visitante';
+}
+function loadUserProfile(profile){
+  if(!profile) profile = getDefaultProfile(currentUser?.email||'','');
+  coupleProfile = JSON.parse(JSON.stringify(profile));
+  renderProfile();
+  displayCustomQuestions();
+  renderQuestionOfDay();
+  setActiveUserLabel();
+}
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  el.classList.add('active');
+  el.classList.add('fadeup');
+  setTimeout(()=>el.classList.remove('fadeup'),300);
+}
+
+function selMood(el){
+  document.querySelectorAll('.moji').forEach(m=>m.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function selDM(el){
+  document.querySelectorAll('.dm').forEach(m=>m.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function selCQ(el){
+  const parent=el.closest('.cq-opts');
+  parent.querySelectorAll('.cq-opt').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function showCompat(){
+  document.getElementById('c-quiz').style.display='none';
+  const r=document.getElementById('c-result');
+  r.style.display='flex';
+  r.style.flexDirection='column';
+}
+
+function previewProfilePhoto(event){
+  const file = event.target.files[0];
+  const img = document.getElementById('profile-photo-preview');
+  if(file){
+    img.src = URL.createObjectURL(file);
+    img.style.display = 'block';
+  }
+}
+
+function previewLocationPhoto(event){
+  const file = event.target.files[0];
+  if(file){
+    alert('Foto de localização carregada: ' + file.name);
+  }
+}
+
+function previewChatPhoto(event){
+  const file = event.target.files[0];
+  if(file){
+    alert('Foto escolhida para anexar no chat: ' + file.name);
+  }
+}
+
+document.getElementById('profile-photo').addEventListener('change', previewProfilePhoto);
+document.getElementById('location-photo').addEventListener('change', previewLocationPhoto);
+document.getElementById('chat-photo').addEventListener('change', previewChatPhoto);
+
+const qData=[
+  {q:"Qual é a minha comida favorita?",opts:["Pizza","Sushi","Hambúrguer","Salada"],ans:1},
+  {q:"Qual é o meu maior medo?",opts:["Aranhas","Afundar","Voar","Morcegos"],ans:2},
+  {q:"O meu filme preferido?",opts:["O Rei Leão","Interstellar","Titanic","Harry Potter"],ans:3},
+  {q:"O que prefiro fazer ao fim de semana?",opts:["Praia","Em casa","Sair","Montanha"],ans:0},
+  {q:"Como me chama a minha mãe?",opts:["Bebé","Amor","Princesa","Tesouro"],ans:0},
+];
+let qIdx=0,qScore=0;
+function renderQ(){
+  if(qIdx>=qData.length){showResult();return;}
+  const d=qData[qIdx];
+  document.getElementById('q-num').textContent='pergunta '+(qIdx+1)+' de '+qData.length;
+  document.getElementById('q-text').textContent=d.q;
+  document.getElementById('q-prog').style.width=(((qIdx+1)/qData.length)*100)+'%';
+  const c=document.getElementById('q-opts');
+  c.innerHTML='';
+  d.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;
+    b.onclick=()=>answerQ(i,d.ans,c);
+    c.appendChild(b);
+  });
+}
+function answerQ(i,correct,c){
+  c.querySelectorAll('.opt').forEach((b,idx)=>{b.disabled=true;if(idx===correct)b.classList.add('ok');else if(idx===i&&i!==correct)b.classList.add('bad');});
+  if(i===correct)qScore+=10;
+  setTimeout(()=>{qIdx++;renderQ();},1200);
+}
+function showResult(){
+  document.getElementById('q-score').textContent=qScore+' pts';
+  const area=document.getElementById('q-area');
+  area.innerHTML='<div class="result-box"><div class="result-emoji">'+(qScore>=40?'🏆':qScore>=20?'😊':'💪')+'</div><div class="result-title">'+(qScore>=40?'Incrível!':qScore>=20?'Muito bem!':'Podes melhorar!')+'</div><div class="result-sub">'+(qScore>=40?'Conheces-me perfeitamente ❤️':qScore>=20?'Estás no bom caminho!':'Joga mais e conhece-me melhor!')+'</div><div class="result-score">'+qScore+' pts</div><button class="btn-rose" onclick="qIdx=0;qScore=0;document.getElementById(\'q-score\').textContent=\'0 pts\';renderQ()">jogar de novo</button></div>';
+}
+
+const truths=["Qual foi a tua primeira impressão de mim?","Já tiveste ciúmes de mim? Quando?","O que mais gostas em mim?","Qual foi o teu momento favorito nosso?","Qual é o teu segredo que nunca contaste?","O que mudavas em mim se pudesses?","Já mentiste para me agradar?"];
+const dares=["Envia-me uma mensagem romântica agora!","Faz um vídeo engraçado de 10 segundos.","Diz 3 coisas que adoras em mim em voz alta.","Canta uma música que te faz lembrar de mim.","Manda uma foto tua agora mesmo.","Liga-me e diz 'adoro-te' sem explicação."];
+let tdMode='truth';
+function pickTD(m){tdMode=m;spinTD();}
+function spinTD(){
+  const arr=tdMode==='truth'?truths:dares;
+  document.getElementById('td-type').textContent=tdMode==='truth'?'verdade':'desafio';
+  document.getElementById('td-q').textContent=arr[Math.floor(Math.random()*arr.length)];
+}
+
+const wheelSegs=["beijo","mensagem romântica","selfie juntos","jantar especial","massagem","poema de amor","surpresa","vídeo engraçado"];
+const wheelColors=['#f43f5e','#7c3aed','#db2777','#ea580c','#f43f5e','#7c3aed','#db2777','#ea580c'];
+let spinning=false,currentAngle=0;
+function drawWheel(angle){
+  const canvas=document.getElementById('wheel');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const cx=110,cy=110,r=106;
+  const slice=(2*Math.PI)/wheelSegs.length;
+  ctx.clearRect(0,0,220,220);
+  wheelSegs.forEach((s,i)=>{
+    const start=angle+i*slice,end=start+slice;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=wheelColors[i];ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);
+    ctx.fillStyle='#fff';ctx.font='bold 11px DM Sans,sans-serif';ctx.textAlign='right';
+    ctx.fillText(s,r-8,4);ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(cx,cy,16,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill();
+}
+function spinWheel(){
+  if(spinning)return;
+  spinning=true;
+  const extra=Math.floor(Math.random()*wheelSegs.length);
+  const target=currentAngle+Math.PI*8+extra*(2*Math.PI/wheelSegs.length);
+  const dur=3000,start=performance.now();
+  const from=currentAngle;
+  function frame(now){
+    const t=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-t,3);
+    currentAngle=from+(target-from)*ease;
+    drawWheel(currentAngle);
+    if(t<1){requestAnimationFrame(frame);}
+    else{
+      currentAngle=target%(2*Math.PI);
+      spinning=false;
+      const idx=Math.floor(((2*Math.PI-currentAngle%(2*Math.PI))/(2*Math.PI))*wheelSegs.length)%wheelSegs.length;
+      document.getElementById('roda-res').textContent='desafio: '+wheelSegs[idx]+'!';
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function sendMsg(){
+  const inp=document.getElementById('chat-in');
+  const txt=inp.value.trim();if(!txt)return;
+  const area=document.getElementById('chat-msgs');
+  const d=document.createElement('div');d.className='msg me';d.textContent=txt;area.appendChild(d);
+  const t=document.createElement('div');t.className='msg-t r';
+  const now=new Date();t.textContent=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  area.appendChild(t);inp.value='';area.scrollTop=area.scrollHeight;
+}
+document.getElementById('chat-in').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
+
+function addDiaryEntry(){
+  const txt=document.getElementById('diary-in').value.trim();if(!txt)return;
+  const sel=document.querySelector('.dm.on');
+  const mood=sel?sel.textContent:'😊';
+  const area=document.getElementById('diario-entries');
+  const div=document.createElement('div');div.className='diario-entry fadeup';
+  div.innerHTML='<div class="de-date"><i class="ti ti-calendar" style="font-size:12px" aria-hidden="true"></i>agora</div><div class="de-text">'+txt+'</div><div class="de-mood">'+mood+'</div>';
+  area.insertBefore(div,area.firstChild);
+  document.getElementById('diary-in').value='';
+  document.querySelectorAll('.dm').forEach(m=>m.classList.remove('on'));
+}
+
+function toggleDone(btn){
+  if(btn.classList.contains('feito')){btn.classList.remove('feito');btn.textContent='marcar como feito';}
+  else{btn.classList.add('feito');btn.textContent='✓ feito';}
+}
+
+function toggleVoiceRecord(){
+  alert('Gravação de voz simulada.');
+}
+
+function shareLocation(){
+  alert('Compartilhamento de localização simulado.');
+}
+
+function chooseArticle(){
+  alert('Escolher artigo para compartilhar no chat.');
+}
+
+const coupleProfile={
+  nameA:'Ana',
+  nameB:'Bruno',
+  startDate:'25 de agosto de 2024',
+  meetPlace:'Café Central, Lisboa',
+  music:'Perfect – Ed Sheeran',
+  intro:'numa noite com amigos',
+  daysTogether:'287 dias',
+  customQuestionsA:['O que mais te inspira em mim?','Qual é o nosso lugar favorito?'],
+  customQuestionsB:['O que queres fazer no próximo fim-de-semana?','Qual a tua lembrança preferida?']
+};
+
+function parsePortugueseDate(text){
+  const months={janeiro:0,fevereiro:1,marco:2,'março':2,abril:3,maio:4,junho:5,julho:6,agosto:7,setembro:8,outubro:9,novembro:10,dezembro:11};
+  const match=text.trim().toLowerCase().match(/(\d{1,2})\s+de\s+([^\s]+)\s+de\s+(\d{4})/);
+  if(!match) return null;
+  const day=Number(match[1]);
+  const month=months[match[2]];
+  const year=Number(match[3]);
+  if(month===undefined) return null;
+  return new Date(year,month,day);
+}
+
+function getDaysTogether(startDate){
+  const date=parsePortugueseDate(startDate);
+  if(!date) return coupleProfile.daysTogether;
+  const diff=Math.max(0,Math.floor((new Date()-date)/(1000*60*60*24)));
+  return diff+' dias';
+}
+
+function renderProfile(){
+  document.getElementById('home-couple-text').textContent = coupleProfile.nameA+' & '+coupleProfile.nameB+' · '+coupleProfile.daysTogether;
+  document.getElementById('av-a').textContent = coupleProfile.nameA.charAt(0).toUpperCase();
+  document.getElementById('av-b').textContent = coupleProfile.nameB.charAt(0).toUpperCase();
+  document.getElementById('profile-names').textContent = coupleProfile.nameA+' & '+coupleProfile.nameB;
+  document.getElementById('profile-since').textContent = 'juntos desde '+coupleProfile.startDate+' · '+coupleProfile.daysTogether;
+  document.getElementById('profile-start').textContent = coupleProfile.startDate;
+  document.getElementById('profile-meet').textContent = coupleProfile.meetPlace;
+  document.getElementById('profile-music').textContent = coupleProfile.music;
+  document.getElementById('profile-intro').textContent = coupleProfile.intro;
+}
+
+function renderQuestionOfDay(){
+  const allQuestions=[...coupleProfile.customQuestionsA,...coupleProfile.customQuestionsB];
+  const question=allQuestions.length? allQuestions[Math.floor(Math.random()*allQuestions.length)] : 'Como foi o teu dia?';
+  document.getElementById('home-q-text').textContent = question;
+}
+
+function displayCustomQuestions(){
+  const container=document.getElementById('custom-questions');
+  container.innerHTML='';
+  const questions=[];
+  coupleProfile.customQuestionsA.forEach(q=>{if(q) questions.push({who:coupleProfile.nameA,text:q});});
+  coupleProfile.customQuestionsB.forEach(q=>{if(q) questions.push({who:coupleProfile.nameB,text:q});});
+  if(!questions.length){
+    container.innerHTML='<div class="cq-card"><div class="cq-text">Cada parceiro pode adicionar perguntas personalizadas no ecrã de criação de perfil.</div></div>';
+    return;
+  }
+  questions.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='cq-card';
+    card.innerHTML='<div class="cq-text"><strong>'+item.who+':</strong> '+item.text+'</div>';
+    container.appendChild(card);
+  });
+}
+
+function createProfile(){
+  const nameA=document.getElementById('cp-name-a').value.trim()||'Ana';
+  const nameB=document.getElementById('cp-name-b').value.trim()||'Bruno';
+  const startDate=document.getElementById('cp-start').value.trim()||'25 de agosto de 2024';
+  const meetPlace=document.getElementById('cp-meet').value.trim()||'Café Central, Lisboa';
+  const music=document.getElementById('cp-music').value.trim()||'Perfect – Ed Sheeran';
+  const qA1=document.getElementById('cp-question-a1').value.trim();
+  const qA2=document.getElementById('cp-question-a2').value.trim();
+  const qB1=document.getElementById('cp-question-b1').value.trim();
+  const qB2=document.getElementById('cp-question-b2').value.trim();
+  coupleProfile.nameA=nameA;
+  coupleProfile.nameB=nameB;
+  coupleProfile.startDate=startDate;
+  coupleProfile.meetPlace=meetPlace;
+  coupleProfile.music=music;
+  coupleProfile.daysTogether=getDaysTogether(startDate);
+  coupleProfile.intro='';
+  coupleProfile.customQuestionsA=[qA1,qA2].filter(Boolean);
+  coupleProfile.customQuestionsB=[qB1,qB2].filter(Boolean);
+  if(coupleProfile.customQuestionsA.length===0) coupleProfile.customQuestionsA=['O que mais te inspira em mim?'];
+  if(coupleProfile.customQuestionsB.length===0) coupleProfile.customQuestionsB=['Qual a tua lembrança preferida do nosso casal?'];
+  renderProfile();
+  displayCustomQuestions();
+  renderQuestionOfDay();
+  go('s-home');
+}
+
+window.addEventListener('load', () => {renderQ();drawWheel(0);renderProfile();displayCustomQuestions();renderQuestionOfDay();});
+</script>
